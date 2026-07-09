@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Groundwork by Pivot | Culture you can measure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     PIVOT BRAND TOKENS  —  forest / gold / cream / sage / blue.
+     Warm and light by design. Swap hex to match pivottraining.us
+     pixel-exact once confirmed. --blue is a new culture accent
+     and is my approximation of "Pivot blue" — confirm and swap.
+     ============================================================ */
+  :root{
+    --paper:     #F4EEE1;
+    --paper-2:   #FBF7EC;
+    --paper-3:   #EAE0CD;
+    --forest:    #1E3A2B;
+    --forest-2:  #2F5240;
+    --gold:      #C29A3E;
+    --gold-ink:  #8A6A1E;
+    --sage:      #6E8F72;
+    --blue:      #2C6E8F;   /* Pivot blue — culture accent      */
+    --text:      #24352B;
+    --muted:     #5B6E5E;
+    --line:      rgba(30,58,43,.15);
+    --shadow:    0 22px 48px -30px rgba(30,58,43,.55);
+
+    --f-display: 'Hanken Grotesk', system-ui, sans-serif;
+    --f-body:    'Newsreader', Georgia, serif;
+    --f-mono:    'Space Mono', ui-monospace, monospace;
+
+    --wrap: 1120px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--text);font-family:var(--f-body);font-size:18px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+  section{padding:94px 0}
+
+  .eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink);display:inline-flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);display:inline-block}
+  h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.08;letter-spacing:-.005em;color:var(--forest)}
+  h1{font-size:clamp(38px,6vw,70px);font-weight:800}
+  h2{font-size:clamp(30px,4.4vw,48px)}
+  h3{font-size:22px}
+  .lede{font-size:clamp(19px,2.2vw,23px);color:var(--muted);max-width:60ch}
+  .accent{color:var(--gold-ink)}
+  .data-word{color:var(--forest-2)}
+
+  /* ---------- TOP BAR ---------- */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(244,238,225,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .logo-mark{width:38px;height:38px;flex:none}
+  .brand .name{font-family:var(--f-display);font-weight:800;letter-spacing:-.01em;font-size:22px;color:var(--forest);line-height:1}
+  .brand .by{font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink);display:block;margin-top:3px}
+  .nav{display:flex;align-items:center;gap:28px}
+  .nav a{font-family:var(--f-display);font-weight:600;font-size:15px;color:var(--forest);text-decoration:none;transition:color .2s}
+  .nav a:hover{color:var(--gold-ink)}
+  .nav .nav-cta{background:var(--forest);color:var(--paper-2);padding:10px 18px;border-radius:7px}
+  .nav .nav-cta:hover{background:var(--forest-2);color:var(--paper-2)}
+
+  .btn{font-family:var(--f-display);font-weight:700;font-size:16px;padding:15px 26px;border-radius:8px;cursor:pointer;border:1px solid transparent;transition:transform .15s ease,background .2s ease,color .2s ease,border-color .2s ease;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+  .btn-primary{background:var(--forest);color:var(--paper-2)}
+  .btn-primary:hover{transform:translateY(-2px);background:var(--forest-2)}
+  .btn-ghost{background:transparent;color:var(--forest);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-ink)}
+  .btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+  /* ---------- HERO ---------- */
+  .hero{padding-top:96px;padding-bottom:36px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .hero h1{margin:22px 0 26px}
+  .hero .lede{margin-bottom:34px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+
+  .readout{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:26px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+  .readout::before{content:"LIVE READOUT";position:absolute;top:16px;right:18px;font-family:var(--f-mono);font-size:10px;letter-spacing:.2em;color:var(--sage)}
+  .rd-row{margin-bottom:20px}.rd-row:last-child{margin-bottom:0}
+  .rd-label{font-family:var(--f-mono);font-size:11px;letter-spacing:.13em;color:var(--muted);text-transform:uppercase;margin-bottom:7px;display:flex;justify-content:space-between}
+  .meter{height:9px;background:var(--paper-3);border-radius:20px;overflow:hidden}
+  .meter i{display:block;height:100%;width:0;border-radius:20px;transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+  .meter.is-risk i{background:linear-gradient(90deg,var(--gold),#C0653F)}
+  .meter.is-good i{background:linear-gradient(90deg,var(--sage),var(--forest-2))}
+  .readout.in i.m1{width:78%}.readout.in i.m2{width:64%}.readout.in i.m3{width:41%}
+  .rd-foot{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+  .rd-foot b{color:var(--forest)}
+
+  /* ---------- WHO IT'S FOR ---------- */
+  .who{background:var(--paper-2)}
+  .who .head{max-width:64ch;margin-bottom:30px}
+  .who h2{margin:18px 0 14px}
+  .who-tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:40px}
+  .who-tab{font-family:var(--f-display);font-weight:600;font-size:15px;background:var(--paper);border:1px solid var(--line);color:var(--muted);padding:13px 20px;border-radius:12px;cursor:pointer;transition:all .2s;text-align:left;line-height:1.2}
+  .who-tab b{display:block;color:var(--forest);font-weight:700}
+  .who-tab span{font-size:12.5px;color:var(--muted)}
+  .who-tab[aria-selected="true"]{background:var(--forest);border-color:var(--forest)}
+  .who-tab[aria-selected="true"] b{color:var(--paper-2)}
+  .who-tab[aria-selected="true"] span{color:#C9D6C4}
+  .who-tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+  .who-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:46px;align-items:center}
+  .emblem-wrap{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);position:relative}
+  .emblem-wrap .cap{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);text-align:center;margin-top:6px}
+  .emblem{display:none}
+  .emblem.active{display:block;animation:fade .4s ease}
+  .emblem svg{width:100%;height:auto;display:block}
+
+  .stage-story{display:none}
+  .stage-story.active{display:block;animation:fade .4s ease}
+  .move-tag{display:inline-block;font-family:var(--f-display);font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--gold-ink);border-bottom:3px solid var(--gold);padding-bottom:4px;margin-bottom:20px}
+  .story-first{font-family:var(--f-body);font-style:italic;font-size:clamp(20px,2.4vw,26px);line-height:1.42;color:var(--forest);margin-bottom:26px}
+  .story-block{margin-bottom:20px}
+  .story-block .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-ink);display:block;margin-bottom:7px}
+  .story-block.meets .k{color:var(--sage)}
+  .story-block p{color:var(--muted);font-size:17px;max-width:56ch}
+
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* ---------- DUAL SOLVE ---------- */
+  .dual{background:var(--paper)}
+  .dual .head{max-width:70ch;margin-bottom:40px}
+  .dual h2{margin:18px 0 16px}
+  .toggle{display:inline-flex;background:var(--paper-2);border:1px solid var(--line);border-radius:11px;padding:5px;gap:4px;margin-bottom:34px}
+  .toggle button{font-family:var(--f-mono);font-size:13px;letter-spacing:.05em;text-transform:uppercase;background:transparent;color:var(--muted);border:none;padding:11px 20px;border-radius:8px;cursor:pointer;transition:all .2s}
+  .toggle button[aria-selected="true"]{background:var(--forest);color:var(--paper-2);font-weight:700}
+  .toggle button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .panel{display:none;animation:fade .35s ease}
+  .panel.show{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .solve-card{background:var(--paper-2);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:26px;box-shadow:var(--shadow)}
+  .solve-card h3{font-size:19px;margin-bottom:10px}
+  .solve-card p{color:var(--muted);font-size:16px}
+  .solve-card .tag{font-family:var(--f-mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-ink);display:block;margin-bottom:14px}
+
+  /* ---------- LENSES ---------- */
+  .lens{border-top:1px solid var(--line)}
+  .lens:last-child{border-bottom:1px solid var(--line)}
+  .lens-btn{width:100%;background:transparent;border:none;cursor:pointer;color:var(--forest);display:flex;align-items:center;gap:22px;padding:28px 4px;text-align:left;font-family:var(--f-display)}
+  .lens-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .lens-num{font-family:var(--f-mono);font-size:14px;color:var(--gold-ink);width:34px;flex:none}
+  .lens-title{font-size:clamp(22px,3vw,32px);font-weight:700;flex:1;color:var(--forest)}
+  .lens-plus{font-family:var(--f-display);font-size:30px;color:var(--gold);transition:transform .35s ease;flex:none}
+  .lens.open .lens-plus{transform:rotate(45deg)}
+  .lens-body{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.7,.2,1)}
+  .lens-body-inner{padding:0 4px 34px 60px;color:var(--muted);max-width:72ch}
+  .lens-body-inner .split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+  .mini{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--paper-2)}
+  .mini .k{font-family:var(--f-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px}
+  .mini.op .k{color:var(--gold-ink)}.mini.ex .k{color:var(--sage)}
+  .mini p{font-size:15px;color:var(--text);line-height:1.5}
+
+  /* ---------- 2026 EMPLOYEE ---------- */
+  .emp{background:var(--paper-2)}
+  .emp-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:center}
+  .emp h2{margin:18px 0 20px}.emp .lede{margin-bottom:26px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{font-family:var(--f-mono);font-size:13px;letter-spacing:.02em;background:var(--paper);border:1px solid var(--line);color:var(--muted);padding:11px 16px;border-radius:40px;cursor:pointer;transition:all .2s}
+  .chip[aria-pressed="true"]{border-color:var(--gold);color:var(--gold-ink);background:rgba(194,154,62,.12)}
+  .chip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .emp-readout{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:30px;min-height:230px;box-shadow:var(--shadow)}
+  .emp-readout .rl{font-family:var(--f-mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--sage);margin-bottom:14px}
+  .emp-readout h3{font-size:26px;margin-bottom:12px}
+  .emp-readout p{color:var(--muted);font-size:17px}
+
+  /* ---------- SEGMENTS ---------- */
+  .seg{background:var(--paper)}
+  .seg .head{max-width:66ch;margin-bottom:44px}
+  .seg h2{margin:18px 0 16px}
+  .seg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .seg-card{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:26px;cursor:pointer;transition:border-color .25s,transform .2s,box-shadow .25s;text-align:left;color:var(--text);display:flex;flex-direction:column;gap:14px}
+  .seg-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:var(--shadow)}
+  .seg-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .seg-card .idx{font-family:var(--f-mono);font-size:12px;color:var(--sage);letter-spacing:.13em}
+  .seg-card h3{font-size:21px}
+  .seg-card .pain{color:var(--muted);font-size:15px}
+  .seg-card .more{max-height:0;overflow:hidden;transition:max-height .4s ease;font-size:15px;color:var(--text);border-top:1px solid var(--line)}
+  .seg-card.open .more{max-height:240px;padding-top:14px;margin-top:2px}
+  .seg-card .reveal{font-family:var(--f-mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-ink)}
+  .seg-card.open .reveal{color:var(--muted)}
+
+  /* ---------- WHY THEY LEAVE ---------- */
+  .leave{background:var(--paper-2)}
+  .leave h2{margin-bottom:8px}
+  .leave .sub{color:var(--muted);margin-bottom:36px;max-width:60ch}
+  .reason{border-bottom:1px solid var(--line)}
+  .reason-btn{width:100%;background:none;border:none;cursor:pointer;color:var(--text);display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 2px;text-align:left;font-family:var(--f-body);font-size:19px}
+  .reason-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .reason-btn .q{flex:1;color:var(--forest)}
+  .reason-btn .t{font-family:var(--f-mono);font-size:12px;color:var(--sage)}
+  .reason-plus{color:var(--gold);font-family:var(--f-display);font-size:24px;transition:transform .3s}
+  .reason.open .reason-plus{transform:rotate(45deg)}
+  .reason-body{max-height:0;overflow:hidden;transition:max-height .4s ease;color:var(--muted)}
+  .reason-body p{padding:0 2px 24px;max-width:70ch;font-size:16px}
+
+  /* ---------- CTA / FOOTER ---------- */
+  .cta{text-align:center;padding:108px 0;background:var(--paper)}
+  .cta h2{max-width:20ch;margin:16px auto 22px}
+  .cta .lede{margin:0 auto 34px}
+  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  footer{border-top:1px solid var(--line);padding:46px 0 56px;text-align:center;background:var(--paper-2)}
+  .foot-lockup{display:inline-flex;align-items:center;gap:12px;margin-bottom:10px}
+  .foot-lockup .name{font-family:var(--f-display);font-weight:800;font-size:24px;color:var(--forest)}
+  .powered{font-family:var(--f-body);font-style:italic;font-size:15px;color:var(--muted)}
+  .powered b{color:var(--forest);font-style:italic;font-weight:500}
+
+  @media(max-width:900px){
+    section{padding:70px 0}
+    .hero-grid,.emp-grid,.who-grid{grid-template-columns:1fr;gap:34px}
+    .seg-grid{grid-template-columns:1fr}
+    .panel.show{grid-template-columns:1fr}
+    .lens-body-inner .split{grid-template-columns:1fr}
+    .lens-body-inner{padding-left:40px}
+    .nav a:not(.nav-cta){display:none}
+    .topbar .brand .by{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.meter i{transition:none!important}}
+</style>
+</head>
+<body id="top">
+
+<!-- reusable person symbol for the culture emblems -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="fig" viewBox="0 0 60 90">
+    <circle cx="30" cy="19" r="17" fill="currentColor"/>
+    <path d="M3 90 Q3 45 30 45 Q57 45 57 90 Z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<!-- ================= TOP BAR ================= -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Groundwork by Pivot, home">
+      <svg class="logo-mark" viewBox="0 0 46 46" aria-hidden="true">
+        <path d="M8 25 A15 12 0 0 1 38 25" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="23" cy="24" r="4.4" fill="var(--forest)"/>
+        <path d="M16 37 Q16 28.5 23 28.5 Q30 28.5 30 37 Z" fill="var(--forest)"/>
+        <rect x="10" y="38.4" width="26" height="2.6" rx="1.3" fill="var(--sage)"/>
+        <rect x="13.5" y="42" width="19" height="2.4" rx="1.2" fill="var(--forest)" opacity=".4"/>
+      </svg>
+      <span>
+        <span class="name">Groundwork</span>
+        <span class="by">by Pivot</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="#dual">How it works</a>
+      <a href="#who">Who it's for</a>
+      <a href="#book" class="nav-cta">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Groundwork // Behavioral diagnostics</span>
+        <h1>We show you <span class="accent">why</span> people leave. Then we help you make them <span class="data-word">stay</span>.</h1>
+        <p class="lede">Turnover, disengagement, and quiet burnout do not stay personal. They leak into performance, and they show up on the balance sheet. Groundwork measures the pressure underneath your culture, then hands leadership a plan they can actually run. The same read that diagnoses the problem is the one that solves it.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#book">Book a diagnostic call &rarr;</a>
+          <a class="btn btn-ghost" href="#who">See who it's for</a>
+        </div>
+      </div>
+      <div class="readout" id="readout">
+        <div class="rd-row"><div class="rd-label"><span>Burnout risk</span><span>High</span></div><div class="meter is-risk"><i class="m1"></i></div></div>
+        <div class="rd-row"><div class="rd-label"><span>Turnover exposure</span><span>Elevated</span></div><div class="meter is-risk"><i class="m2"></i></div></div>
+        <div class="rd-row"><div class="rd-label"><span>Psychological safety</span><span>Below target</span></div><div class="meter is-good"><i class="m3"></i></div></div>
+        <div class="rd-foot">Sample composite. Real reports are built from <b>your</b> people, benchmarked to <b>your</b> sector.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHO IT'S FOR ================= -->
+<section class="who" id="who">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Who it's for</span>
+      <h2>Same ground. A different stage.</h2>
+      <p class="lede">Three companies, three founders, one foundation. Find the one that sounds like your week, and see exactly where Groundwork meets you.</p>
+    </div>
+
+    <div class="who-tabs" role="tablist" aria-label="Company stage">
+      <button class="who-tab" role="tab" data-stage="set" aria-selected="false" aria-controls="story-set">
+        <b>Just starting</b><span>Growing fast</span>
+      </button>
+      <button class="who-tab" role="tab" data-stage="shift" aria-selected="true" aria-controls="story-shift">
+        <b>Growing</b><span>Needs to settle</span>
+      </button>
+      <button class="who-tab" role="tab" data-stage="reset" aria-selected="false" aria-controls="story-reset">
+        <b>Established</b><span>Needs a refresh</span>
+      </button>
+    </div>
+
+    <div class="who-grid">
+      <!-- EMBLEM COLUMN -->
+      <div class="emblem-wrap">
+        <!-- STAGE 1: SET -->
+        <div class="emblem" data-stage="set" aria-hidden="true">
+          <svg viewBox="0 0 400 260" role="img" aria-label="Culture just forming: a lead figure, a smaller figure, and a sprout breaking ground under a forming arc">
+            <path d="M118 96 Q195 46 272 96" fill="none" stroke="var(--gold)" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 9"/>
+            <ellipse cx="168" cy="190" rx="42" ry="6" fill="var(--forest)" opacity=".08"/>
+            <ellipse cx="230" cy="190" rx="30" ry="5" fill="var(--forest)" opacity=".08"/>
+            <use href="#fig" x="129" y="70" width="78" height="118" style="color:var(--forest)"/>
+            <use href="#fig" x="202" y="102" width="57" height="86" style="color:var(--sage)"/>
+            <!-- sprout -->
+            <path d="M282 189 L282 150" stroke="var(--forest-2)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M282 164 Q296 160 300 146 Q285 149 282 164 Z" fill="var(--sage)"/>
+            <path d="M282 173 Q268 169 264 155 Q279 158 282 173 Z" fill="var(--forest-2)"/>
+            <circle cx="282" cy="144" r="5" fill="var(--gold)"/>
+            <!-- strata -->
+            <rect x="40" y="188" width="320" height="14" rx="7" fill="#D8CBB0"/>
+            <rect x="62" y="201" width="276" height="12" rx="6" fill="#B7C4AE"/>
+            <rect x="86" y="213" width="228" height="10" rx="5" fill="var(--sage)"/>
+          </svg>
+          <p class="cap">Stage 1 — culture forming</p>
+        </div>
+        <!-- STAGE 2: SHIFT -->
+        <div class="emblem active" data-stage="shift">
+          <svg viewBox="0 0 400 260" role="img" aria-label="The settled core: three figures shoulder to shoulder, center in Pivot blue, under a full gold arc of shared purpose">
+            <path d="M62 98 Q200 26 338 98" fill="none" stroke="var(--gold)" stroke-width="6" stroke-linecap="round"/>
+            <ellipse cx="200" cy="192" rx="118" ry="7" fill="var(--forest)" opacity=".08"/>
+            <use href="#fig" x="111" y="70" width="78" height="118" style="color:var(--forest)"/>
+            <use href="#fig" x="161" y="70" width="78" height="118" style="color:var(--blue)"/>
+            <use href="#fig" x="211" y="70" width="78" height="118" style="color:var(--forest)"/>
+            <rect x="40" y="188" width="320" height="14" rx="7" fill="#D8CBB0"/>
+            <rect x="62" y="201" width="276" height="12" rx="6" fill="#B7C4AE"/>
+            <rect x="86" y="213" width="228" height="10" rx="5" fill="var(--sage)"/>
+          </svg>
+          <p class="cap">Stage 2 — the settled core</p>
+        </div>
+        <!-- STAGE 3: RE-SET + READY -->
+        <div class="emblem" data-stage="reset" aria-hidden="true">
+          <svg viewBox="0 0 400 260" role="img" aria-label="A fuller team of five under a gold refresh arc curving overhead">
+            <path d="M52 104 Q200 22 348 104" fill="none" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M82 108 Q200 48 318 108" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+            <path d="M348 104 l -11 -5 M348 104 l -4 -12" fill="none" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="200" cy="192" rx="150" ry="7" fill="var(--forest)" opacity=".08"/>
+            <use href="#fig" x="80" y="92" width="65" height="96" style="color:var(--forest)"/>
+            <use href="#fig" x="127" y="92" width="65" height="96" style="color:var(--sage)"/>
+            <use href="#fig" x="174" y="92" width="65" height="96" style="color:var(--blue)"/>
+            <use href="#fig" x="221" y="92" width="65" height="96" style="color:var(--sage)"/>
+            <use href="#fig" x="268" y="92" width="65" height="96" style="color:var(--forest)"/>
+            <rect x="30" y="188" width="340" height="14" rx="7" fill="#D8CBB0"/>
+            <rect x="54" y="201" width="292" height="12" rx="6" fill="#B7C4AE"/>
+            <rect x="80" y="213" width="240" height="10" rx="5" fill="var(--sage)"/>
+          </svg>
+          <p class="cap">Stage 3 — the refresh</p>
+        </div>
+      </div>
+
+      <!-- STORY COLUMN -->
+      <div>
+        <div class="stage-story" id="story-set" data-stage="set">
+          <span class="move-tag">Set</span>
+          <p class="story-first">"We went from four people to nineteen in a year, and it still feels like a group chat that occasionally ships product. Everybody wears every hat, nobody wrote anything down, and the culture is basically whatever mood I'm in that week. I love the speed. I'm scared of what we're accidentally building."</p>
+          <div class="story-block"><span class="k">The culture challenge</span><p>Culture is forming by accident instead of by design. There is no shared standard yet, and the habits that set early are the ones that harden into concrete.</p></div>
+          <div class="story-block meets"><span class="k">Where Groundwork meets you</span><p>We read the culture while it is still soft enough to shape, then help you set the standard on purpose before scale locks the defaults in for you.</p></div>
+        </div>
+
+        <div class="stage-story active" id="story-shift" data-stage="shift">
+          <span class="move-tag">Shift</span>
+          <p class="story-first">"We are not a startup anymore and we are not a real company yet. We live in the messy middle. The people who built this with me are tired, the new hires do not know why we do things the way we do, and everything that used to be simple now needs a meeting. Growth stopped feeling like winning."</p>
+          <div class="story-block"><span class="k">The culture challenge</span><p>The culture that got you here is straining under the weight of the company you have become. Pressure is leaking into performance, and your best people feel it first.</p></div>
+          <div class="story-block meets"><span class="k">Where Groundwork meets you</span><p>We diagnose where the strain actually lives, then help you shift from merely surviving growth to being genuinely built for it.</p></div>
+        </div>
+
+        <div class="stage-story" id="story-reset" data-stage="reset">
+          <span class="move-tag">Re-Set + Ready</span>
+          <p class="story-first">"We have the revenue. We have the name. What we do not have is the pull we used to. Younger companies are taking our talent with less money and a better story, and I keep hearing the same thing in exit interviews. Our culture is not broken. It is just dated, and dated quietly loses the people we most need to keep."</p>
+          <div class="story-block"><span class="k">The culture challenge</span><p>A mature culture that stopped evolving. Stable on paper, quietly losing ground in a talent and business landscape that kept moving.</p></div>
+          <div class="story-block meets"><span class="k">Where Groundwork meets you</span><p>We read what has aged and what still works, then help you re-set the culture and get ready to compete for the next decade of talent.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DUAL SOLVE ================= -->
+<section class="dual" id="dual">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">One diagnostic, two problems</span>
+      <h2>What you come to diagnose solves <span class="accent">both</span>.</h2>
+      <p class="lede">Most companies treat the operating problem and the people problem as two different budgets, two different vendors, two different meetings. They are the same signal read from two angles. Choose the angle. Watch the read stay identical underneath.</p>
+    </div>
+    <div class="toggle" role="tablist" aria-label="Choose your lens">
+      <button role="tab" id="tab-op" aria-controls="p-op" aria-selected="true">Operating experience</button>
+      <button role="tab" id="tab-ex" aria-controls="p-ex" aria-selected="false">Employee experience</button>
+    </div>
+    <div class="panel show" id="p-op" role="tabpanel" aria-labelledby="tab-op">
+      <div class="solve-card"><span class="tag">What you feel first</span><h3>Missed follow-through and stalled output</h3><p>Projects slip. Handoffs break. The team looks busy and the numbers look tired. You call it an execution problem and go hunting for a process fix.</p></div>
+      <div class="solve-card"><span class="tag">What the read shows</span><h3>Often a missing SOP, not a missing effort</h3><p>Frequently there is no shared standard for how work moves. Groundwork surfaces where the system leaks so you fix the operating model instead of blaming the operator.</p></div>
+    </div>
+    <div class="panel" id="p-ex" role="tabpanel" aria-labelledby="tab-ex" hidden>
+      <div class="solve-card"><span class="tag">What you feel first</span><h3>Good people getting quiet, then getting gone</h3><p>Engagement dips before anyone quits. By the time it hits the exit interview, the decision is already months old and the replacement math is already running.</p></div>
+      <div class="solve-card"><span class="tag">What the read shows</span><h3>Pressure that was managed, communicated, or perceived wrong</h3><p>The same operating leak is what people were absorbing. Fix how work is structured and you fix the reason they were leaving at the same time.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LENSES ================= -->
+<section class="lenses">
+  <div class="wrap">
+    <div class="head" style="max-width:64ch;margin-bottom:36px">
+      <span class="eyebrow">The read</span>
+      <h2 style="margin-top:18px">The problem is rarely the problem.</h2>
+    </div>
+    <div class="lens open">
+      <button class="lens-btn" aria-expanded="true"><span class="lens-num">01</span><span class="lens-title">How it is <span class="accent">managed</span></span><span class="lens-plus">+</span></button>
+      <div class="lens-body"><div class="lens-body-inner"><p>Pressure lands on people through the operating system around them. When the workflow is undefined, the load shows up as stress and gets labeled a mindset problem. Groundwork separates the person from the structure so leadership stops coaching individuals through a system failure.</p><div class="split"><div class="mini op"><span class="k">Operating read</span><p>Where the workflow has no owner and no standard.</p></div><div class="mini ex"><span class="k">Experience read</span><p>Where that gap becomes daily friction people carry home.</p></div></div></div></div>
+    </div>
+    <div class="lens">
+      <button class="lens-btn" aria-expanded="false"><span class="lens-num">02</span><span class="lens-title">How it is <span class="accent">communicated</span></span><span class="lens-plus">+</span></button>
+      <div class="lens-body"><div class="lens-body-inner"><p>Two teams can run the identical process and feel two different companies, and the difference is almost always what got said, when, and by whom. Groundwork maps where the message breaks so the fix is a communication standard, not another all-hands nobody remembers.</p><div class="split"><div class="mini op"><span class="k">Operating read</span><p>Where decisions travel slower than the work they govern.</p></div><div class="mini ex"><span class="k">Experience read</span><p>Where silence gets read as instability and people start looking.</p></div></div></div></div>
+    </div>
+    <div class="lens">
+      <button class="lens-btn" aria-expanded="false"><span class="lens-num">03</span><span class="lens-title">How it is <span class="accent">perceived</span></span><span class="lens-plus">+</span></button>
+      <div class="lens-body"><div class="lens-body-inner"><p>Culture is not what you wrote on the wall. It is what people believe is true when leadership is not in the room. Groundwork measures the gap between the culture you intend and the culture your people actually experience, because that gap is where retention is won or lost.</p><div class="split"><div class="mini op"><span class="k">Operating read</span><p>Where stated values and lived behavior stop matching.</p></div><div class="mini ex"><span class="k">Experience read</span><p>Where trust quietly erodes long before anyone says so.</p></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE 2026 EMPLOYEE ================= -->
+<section class="emp">
+  <div class="wrap">
+    <div class="emp-grid">
+      <div>
+        <span class="eyebrow">Know who you are actually managing</span>
+        <h2>The new employee of <span class="data-word">2026</span>.</h2>
+        <p class="lede">The workforce changed underneath the job description. The person you hire now weighs meaning, flexibility, and clarity the way earlier generations weighed pay and title. Tap what defines them and read what it costs you when you get it wrong.</p>
+        <div class="chips" role="group" aria-label="Traits of the 2026 employee">
+          <button class="chip" aria-pressed="false" data-emp="meaning">Wants meaning, not just a paycheck</button>
+          <button class="chip" aria-pressed="false" data-emp="clarity">Reads ambiguity as risk</button>
+          <button class="chip" aria-pressed="false" data-emp="flex">Treats flexibility as baseline</button>
+          <button class="chip" aria-pressed="false" data-emp="voice">Leaves quietly, not loudly</button>
+        </div>
+      </div>
+      <div class="emp-readout" id="empOut" aria-live="polite">
+        <div class="rl">Diagnostic note</div>
+        <h3 id="empTitle">Tap a trait to read it.</h3>
+        <p id="empBody">Each one changes how you retain, how you manage, and how you communicate. Guess wrong and it shows up as turnover you never saw coming.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SEGMENTS ================= -->
+<section class="seg">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Where this lands hardest</span>
+      <h2>Built for the businesses turnover taxes the most.</h2>
+      <p class="lede">Every pain here comes with a dollar figure attached, which is exactly why the diagnostic pays for itself. Tap a segment to see the read.</p>
+    </div>
+    <div class="seg-grid">
+      <button class="seg-card" aria-expanded="false"><span class="idx">SEG 01</span><h3>Sales &amp; customer-facing teams</h3><p class="pain">Every rep who walks is real money to replace and a book of relationships that walks with them.</p><span class="reveal">Read the diagnosis &rarr;</span><div class="more">Churn here is loud on the P&amp;L. Groundwork pinpoints whether reps are leaving over comp, load, or a broken feedback loop, so you defend the invoice with retained revenue, not a wellness line item.</div></button>
+      <button class="seg-card" aria-expanded="false"><span class="idx">SEG 02</span><h3>Remote &amp; hybrid startups</h3><p class="pain">High churn, missing SOPs, and a new hire nobody can quite define. Speed hides the leak until it is expensive.</p><span class="reveal">Read the diagnosis &rarr;</span><div class="more">Distributed teams break on communication and undefined ownership first. Groundwork installs the standard before the culture calcifies, so scaling adds people without adding chaos.</div></button>
+      <button class="seg-card" aria-expanded="false"><span class="idx">SEG 03</span><h3>Scaling mid-market</h3><p class="pain">The culture that got you here quietly stopped scaling, and the org chart grew faster than the operating model.</p><span class="reveal">Read the diagnosis &rarr;</span><div class="more">Growth exposes the gap between stated and lived culture. Groundwork measures it, benchmarks it to your sector, and hands leadership a ninety-day plan to close it before it costs you your best people.</div></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY THEY LEAVE ================= -->
+<section class="leave">
+  <div class="wrap">
+    <h2>Understanding why people leave.</h2>
+    <p class="sub">Exit interviews come too late and everyone is too polite. Groundwork reads the signal while there is still time to act on it.</p>
+    <div class="reason open">
+      <button class="reason-btn" aria-expanded="true"><span class="q">They stopped believing the work was going anywhere.</span><span class="t">MEANING</span><span class="reason-plus">+</span></button>
+      <div class="reason-body"><p>When effort and outcome stop connecting, people disengage months before they resign. Groundwork catches the drop in perceived progress early, so leadership can restore the line of sight instead of writing a counteroffer that arrives too late.</p></div>
+    </div>
+    <div class="reason">
+      <button class="reason-btn" aria-expanded="false"><span class="q">The load never matched the support.</span><span class="t">PRESSURE</span><span class="reason-plus">+</span></button>
+      <div class="reason-body"><p>Sustained pressure with no relief valve reads as burnout, and burnout is the quietest resignation there is. Groundwork measures the imbalance across your workplace drivers and shows exactly where the support structure gives out.</p></div>
+    </div>
+    <div class="reason">
+      <button class="reason-btn" aria-expanded="false"><span class="q">They never trusted what leadership said.</span><span class="t">PERCEPTION</span><span class="reason-plus">+</span></button>
+      <div class="reason-body"><p>People leave managers, but they leave because of a gap between what was promised and what was lived. Groundwork surfaces that gap in the data so you can close it with behavior, not with another memo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta" id="book">
+  <div class="wrap">
+    <span class="eyebrow" style="justify-content:center;display:inline-flex">Start with the read</span>
+    <h2>Stop guessing at your culture. Measure it.</h2>
+    <p class="lede">One discovery call. We scope the size of the need, the audience, and the read. You leave knowing exactly what your turnover is costing and what it takes to stop it.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#book">Book a diagnostic call &rarr;</a>
+      <a class="btn btn-ghost" href="#who">Find your stage</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-lockup">
+      <svg class="logo-mark" viewBox="0 0 46 46" aria-hidden="true">
+        <path d="M8 25 A15 12 0 0 1 38 25" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="23" cy="24" r="4.4" fill="var(--forest)"/>
+        <path d="M16 37 Q16 28.5 23 28.5 Q30 28.5 30 37 Z" fill="var(--forest)"/>
+        <rect x="10" y="38.4" width="26" height="2.6" rx="1.3" fill="var(--sage)"/>
+        <rect x="13.5" y="42" width="19" height="2.4" rx="1.2" fill="var(--forest)" opacity=".4"/>
+      </svg>
+      <span class="name">Groundwork</span>
+    </div>
+    <p class="powered"><i>Powered by <b>Pivot Training</b></i></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* readout meters */
+  var readout=document.getElementById('readout');
+  if(readout){
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){readout.classList.add('in');io.unobserve(readout);}});},{threshold:.4});
+      io.observe(readout);
+    } else { readout.classList.add('in'); }
+  }
+
+  /* WHO IT'S FOR — stage tabs swap emblem + story */
+  var whoTabs=document.querySelectorAll('.who-tab');
+  whoTabs.forEach(function(tab){
+    tab.addEventListener('click',function(){
+      var stage=tab.getAttribute('data-stage');
+      whoTabs.forEach(function(t){t.setAttribute('aria-selected', t===tab);});
+      document.querySelectorAll('.emblem').forEach(function(em){
+        var on=em.getAttribute('data-stage')===stage;
+        em.classList.toggle('active',on);
+        em.setAttribute('aria-hidden', !on);
+      });
+      document.querySelectorAll('.stage-story').forEach(function(st){
+        st.classList.toggle('active', st.getAttribute('data-stage')===stage);
+      });
+    });
+  });
+
+  /* dual-solve tabs */
+  var tabs=document.querySelectorAll('[role="tab"]:not(.who-tab)');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click',function(){
+      tabs.forEach(function(t){
+        var sel=(t===tab);t.setAttribute('aria-selected',sel);
+        var p=document.getElementById(t.getAttribute('aria-controls'));
+        if(p){p.classList.toggle('show',sel);if(sel){p.removeAttribute('hidden');}else{p.setAttribute('hidden','');}}
+      });
+    });
+  });
+
+  /* lenses accordion */
+  document.querySelectorAll('.lens-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var lens=btn.closest('.lens'),body=lens.querySelector('.lens-body'),open=lens.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open);body.style.maxHeight=open?body.scrollHeight+'px':0;
+    });
+  });
+
+  /* 2026 chips */
+  var empData={
+    meaning:{t:"Meaning is the new retention lever",b:"They will trade a bigger title for work that clearly matters. Lose the sense of purpose and you lose them, no matter what the offer letter said."},
+    clarity:{t:"Ambiguity reads as instability",b:"Unclear ownership and shifting priorities do not read as flexibility to them. They read as risk, and risk makes people update their resume."},
+    flex:{t:"Flexibility is the floor, not the perk",b:"They assume autonomy over how and when work gets done. Frame it as a reward and you signal you are already behind."},
+    voice:{t:"They exit before they complain",b:"You will not get a loud warning. Engagement drops quietly, the decision forms in private, and the exit interview is a formality. Read the signal early or miss it entirely."}
+  };
+  var chips=document.querySelectorAll('.chip'),eT=document.getElementById('empTitle'),eB=document.getElementById('empBody');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.setAttribute('aria-pressed',c===chip);});
+      var d=empData[chip.getAttribute('data-emp')];if(d){eT.textContent=d.t;eB.textContent=d.b;}
+    });
+  });
+
+  /* segment cards */
+  document.querySelectorAll('.seg-card').forEach(function(card){
+    card.addEventListener('click',function(){
+      var open=card.classList.toggle('open');card.setAttribute('aria-expanded',open);
+      card.querySelector('.reveal').textContent=open?'Close':'Read the diagnosis \u2192';
+    });
+  });
+
+  /* why they leave */
+  document.querySelectorAll('.reason-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var r=btn.closest('.reason'),body=r.querySelector('.reason-body'),open=r.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open);body.style.maxHeight=open?body.scrollHeight+'px':0;
+    });
+  });
+
+  window.addEventListener('load',function(){
+    var fl=document.querySelector('.lens.open .lens-body');if(fl){fl.style.maxHeight=fl.scrollHeight+'px';}
+    var fr=document.querySelector('.reason.open .reason-body');if(fr){fr.style.maxHeight=fr.scrollHeight+'px';}
+  });
+})();
+</script>
+</body>
+</html>
